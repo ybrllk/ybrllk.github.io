@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barry — Software Engineer</title>
+  <meta
+    name="description"
+    content="Personal portfolio of Barry, a Kuala Lumpur-based Software Engineering undergraduate at UTAR building with Python, SQL, C++, Java, and full-stack web technologies."
+  />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131313'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='600' fill='%23fcfcfd'%3EB%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Host+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- 1. Site Header -->
+  <header class="site-header" id="top">
+    <div class="container">
+      <div class="header-top">
+        <div class="header-meta">
+          <span class="meta-location">Kuala Lumpur, MY</span>
+        </div>
+
+        <a class="brand-lockup" href="#top" aria-label="Barry home">
+          <span class="brand-mark" aria-hidden="true">B</span>
+          <span class="brand-name">Barry</span>
+        </a>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="text-action"
+            data-open-resume
+          >
+            Resume
+          </button>
+          <a class="btn btn-primary btn-sm" href="#contact">Contact</a>
+        </div>
+      </div>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 2. Hero -->
+    <section class="hero-band" aria-labelledby="hero-heading">
+      <div class="hero-frame-shell">
+        <figure class="hero-media">
+          <img
+            src="assets/hero-art.jpg"
+            alt="Sunlit architectural engineering desk with geometric node-graph sketches, ceramic vessels, and drafting stylus"
+            width="1376"
+            height="768"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </figure>
+
+        <div class="hero-cutout">
+          <div class="hero-cutout-grid">
+            <div class="hero-title-col">
+              <h1 id="hero-heading" class="hero-display">
+                Hi, I’m Barry.<br />I build software.
+              </h1>
+            </div>
+
+            <div class="hero-detail-col">
+              <p class="hero-subtitle">
+                Software Engineering undergraduate at UTAR in Kuala Lumpur — focused on
+                Python, SQL, C++, and practical web applications.
+              </p>
+
+              <div class="hero-cta-row">
+                <a class="btn btn-primary" href="#projects">View Projects</a>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  data-open-resume
+                >
+                  Download Resume
+                </button>
+              </div>
+
+              <p class="hero-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>B.Sc. Software Engineering · UTAR Sungai Long · Open to backend &amp; full-stack roles</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. About & Selected Projects -->
+    <section class="work-band" id="about" aria-labelledby="about-heading">
+      <div class="container">
+        <!-- About Intro -->
+        <div class="about-grid">
+          <div class="about-narrative">
+            <p class="eyebrow">About</p>
+            <h2 id="about-heading" class="section-heading">
+              Practical engineering, structured from the ground up.
+            </h2>
+            <p class="body-copy">
+              I’m a Software Engineering undergraduate at Universiti Tunku Abdul Rahman (UTAR),
+              Sungai Long Campus, expected to graduate in 2027. My work focuses on building
+              reliable software through object-oriented design, backend APIs, web application
+              development, and structured testing.
+            </p>
+            <p class="body-copy">
+              Beyond code, I serve as Vice Chairman of UTAR’s Career Development Club
+              (2026/2027), coordinating campus events and cross-functional teams. I’m
+              trilingual in Mandarin, English, and Malay, and based in Kuala Lumpur.
+            </p>
+          </div>
+
+          <dl class="about-facts" aria-label="Background summary">
+            <div class="fact-row">
+              <dt>Education</dt>
+              <dd>B.Sc. Software Engineering · UTAR Sungai Long (2024–2027)</dd>
+            </div>
+            <div class="fact-row">
+              <dt>Leadership</dt>
+              <dd>Vice Chairman, UTAR Career Development Club (2026/2027)</dd>
+            </div>
+            <div class="fact-row">
+              <dt>Languages</dt>
+              <dd>Mandarin (Native) · English (Full Professional) · Malay (Professional)</dd>
+            </div>
+            <div class="fact-row">
+              <dt>Location</dt>
+              <dd>Kuala Lumpur, Malaysia</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Projects Gallery (Asymmetric 2-Column Editorial Stagger) -->
+        <div class="projects-wrap" id="projects">
+          <div class="projects-header">
+            <h2 class="section-heading">Selected projects</h2>
+            <a
+              class="inline-link"
+              href="https://github.com/ybrllk?tab=repositories"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              All repositories on GitHub <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <div class="projects-masonry">
+            <!-- Left Column: Flagship Portrait Project + Core OOP Foundations Note -->
+            <div class="masonry-col masonry-col-left">
+              <article class="project-card">
+                <a
+                  class="project-media-link"
+                  href="https://github.com/ybrllk/research-agent"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open Research Agent repository on GitHub"
+                >
+                  <figure class="project-media ratio-portrait">
+                    <img
+                      src="assets/project-research-agent.jpg"
+                      alt="Geometric architectural sculpture representing a multi-step AI research workflow with linked planning, searching, and synthesis stations"
+                      width="896"
+                      height="1152"
+                      decoding="async"
+                    />
+                  </figure>
+                </a>
+
+                <div class="project-body">
+                  <div class="project-meta">
+                    <span class="project-index">01</span>
+                    <span>AI Systems &amp; CLI</span>
+                  </div>
+                  <h3 class="project-title">Research Agent</h3>
+                  <p class="project-desc">
+                    A CLI-based multi-step AI research assistant built on a
+                    Planner → Researcher → Responder LangGraph state machine. Uses
+                    <code>MemorySaver</code> for cross-turn conversation persistence and
+                    offline keyword-matched search and document retrieval tools powered by
+                    Groq’s Llama 3.3 70B.
+                  </p>
+                  <ul class="tech-tags" aria-label="Technologies used">
+                    <li>Python</li>
+                    <li>LangGraph</li>
+                    <li>LangChain</li>
+                    <li>Groq</li>
+                  </ul>
+                  <a
+                    class="project-link"
+                    href="https://github.com/ybrllk/research-agent"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View source on GitHub <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+
+              <aside class="foundations-card" aria-labelledby="foundations-title">
+                <p class="eyebrow">Academic Foundations</p>
+                <h3 id="foundations-title" class="foundations-title">
+                  Object-oriented systems in Java &amp; C++
+                </h3>
+                <p class="body-copy">
+                  Alongside my public GitHub repositories, I’ve engineered university
+                  software systems in Java and C++ — including campus facility management
+                  and food stall review platforms — applying OOP principles, modular
+                  architecture, structured testing, and file-based data persistence.
+                </p>
+                <ul class="tech-tags" aria-label="Core engineering fundamentals">
+                  <li>C++</li>
+                  <li>Java</li>
+                  <li>OOP Design</li>
+                  <li>Software Testing</li>
+                </ul>
+              </aside>
+            </div>
+
+            <!-- Right Column (Staggered): Two Landscape Projects -->
+            <div class="masonry-col masonry-col-right">
+              <article class="project-card">
+                <a
+                  class="project-media-link"
+                  href="https://github.com/ybrllk/UECS2094---SkillExpert-Skills-Trading-Platform"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open SkillExpert repository on GitHub"
+                >
+                  <figure class="project-media ratio-landscape">
+                    <img
+                      src="assets/project-skillexpert.jpg"
+                      alt="Sculptural studio architecture showing two geometric modules exchanging golden tokens and teal cards across a warm timber desk"
+                      width="1200"
+                      height="896"
+                      decoding="async"
+                    />
+                  </figure>
+                </a>
+
+                <div class="project-body">
+                  <div class="project-meta">
+                    <span class="project-index">02</span>
+                    <span>Full-Stack Web Application</span>
+                  </div>
+                  <h3 class="project-title">SkillExpert — Skills Trading Platform</h3>
+                  <p class="project-desc">
+                    A strictly framework-free peer-to-peer skills exchange web application
+                    where members trade expertise using time and credits. Built using a
+                    Post/Redirect/Get architecture — I owned the end-to-end swap lifecycle
+                    (pending, accepted, completed, declined, cancelled), teaching requests,
+                    verified post-swap reviews, community Q&amp;A, wishlist, and contact
+                    workflows.
+                  </p>
+                  <ul class="tech-tags" aria-label="Technologies used">
+                    <li>PHP 8 PDO</li>
+                    <li>MySQL / MariaDB</li>
+                    <li>HTML / CSS / JS</li>
+                    <li>PRG Pattern</li>
+                  </ul>
+                  <a
+                    class="project-link"
+                    href="https://github.com/ybrllk/UECS2094---SkillExpert-Skills-Trading-Platform"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View source on GitHub <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+
+              <article class="project-card">
+                <a
+                  class="project-media-link"
+                  href="https://github.com/ybrllk/booking-api"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open Meeting Room Booking API repository on GitHub"
+                >
+                  <figure class="project-media ratio-landscape">
+                    <img
+                      src="assets/project-booking-api.jpg"
+                      alt="Isometric architectural miniature of four sunlit modernist meeting rooms with oak tables, glass partitions, and golden availability blocks"
+                      width="1200"
+                      height="896"
+                      decoding="async"
+                    />
+                  </figure>
+                </a>
+
+                <div class="project-body">
+                  <div class="project-meta">
+                    <span class="project-index">03</span>
+                    <span>Backend REST API</span>
+                  </div>
+                  <h3 class="project-title">Meeting Room Booking API</h3>
+                  <p class="project-desc">
+                    A structured REST API for booking meeting rooms and managing room
+                    capacities. Implements relational PostgreSQL migrations for role-based
+                    users, rooms, and bookings alongside Sanctum token authentication and
+                    clean resource endpoints.
+                  </p>
+                  <ul class="tech-tags" aria-label="Technologies used">
+                    <li>Laravel</li>
+                    <li>PostgreSQL</li>
+                    <li>Laravel Sanctum</li>
+                    <li>REST API</li>
+                  </ul>
+                  <a
+                    class="project-link"
+                    href="https://github.com/ybrllk/booking-api"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View source on GitHub <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Tech Stack Strip (Adapted from Logo Cloud) -->
+    <section class="stack-band" id="stack" aria-labelledby="stack-heading">
+      <div class="container">
+        <p id="stack-heading" class="stack-caption">Core stack &amp; languages</p>
+
+        <ul class="stack-row">
+          <li class="stack-item">
+            <svg class="stack-mark" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="4" width="10" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.75" />
+              <rect x="10" y="10" width="10" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.75" />
+            </svg>
+            <span class="stack-label">Python</span>
+          </li>
+
+          <li class="stack-item">
+            <svg class="stack-mark" viewBox="0 0 24 24" aria-hidden="true">
+              <ellipse cx="12" cy="6.5" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.75" />
+              <path d="M5 6.5v11c0 1.66 3.13 3 7 3s7-1.34 7-3v-11" fill="none" stroke="currentColor" stroke-width="1.75" />
+              <path d="M5 12c0 1.66 3.13 3 7 3s7-1.34 7-3" fill="none" stroke="currentColor" stroke-width="1.75" />
+            </svg>
+            <span class="stack-label">SQL &amp; PostgreSQL</span>
+          </li>
+
+          <li class="stack-item">
+            <svg class="stack-mark" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5" fill="none" stroke="currentColor" stroke-width="1.75" />
+              <path d="M10 12h4M12 10v4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+            </svg>
+            <span class="stack-label">C++</span>
+          </li>
+
+          <li class="stack-item">
+            <svg class="stack-mark" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.75" />
+              <circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.75" />
+            </svg>
+            <span class="stack-label">Java</span>
+          </li>
+
+          <li class="stack-item">
+            <svg class="stack-mark" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.5 6.5l-3 11" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="stack-label">HTML / CSS / JS</span>
+          </li>
+
+          <li class="stack-item">
+            <svg class="stack-mark" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.75" />
+              <path d="M4 10h16M10 10v10" stroke="currentColor" stroke-width="1.75" />
+            </svg>
+            <span class="stack-label">PHP &amp; Laravel</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 5. Contact -->
+    <section class="contact-band" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-intro">
+          <h2 id="contact-heading" class="section-heading">Let’s build something</h2>
+          <p class="body-copy">
+            Based in Kuala Lumpur and open to software development, backend, and full-stack
+            opportunities across Malaysia. Reach out directly through any channel below or
+            draft a quick note.
+          </p>
+        </div>
+
+        <div class="contact-channels">
+          <!-- Channel 1: Email -->
+          <div class="channel-card">
+            <div class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                <path d="M4 7l8 6 8-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="channel-title">Email</h3>
+            <p class="channel-detail">
+              <a class="channel-link" href="mailto:barryhuong@gmail.com">barryhuong@gmail.com</a>
+            </p>
+            <button
+              type="button"
+              class="copy-btn"
+              id="copy-email-btn"
+              data-copy="barryhuong@gmail.com"
+            >
+              Copy email
+            </button>
+          </div>
+
+          <!-- Channel 2: LinkedIn -->
+          <a
+            class="channel-card channel-card-link"
+            href="https://www.linkedin.com/in/huong-barry-18169128b/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <rect x="3" y="3" width="18" height="18" rx="3" />
+                <path d="M8 10.5v5.5M8 7.5v.2M12 16v-3.2c0-1.5 1-2.3 2.2-2.3s1.8.8 1.8 2.3V16" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="channel-title">LinkedIn</h3>
+            <p class="channel-detail">huong-barry-18169128b <span aria-hidden="true">↗</span></p>
+            <span class="channel-sub">Background, education &amp; updates</span>
+          </a>
+
+          <!-- Channel 3: GitHub -->
+          <a
+            class="channel-card channel-card-link"
+            href="https://github.com/ybrllk"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                <path d="M9 19c-4.5 1.4-4.5-2.5-6-3m12 6v-3.8c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.5 5.4 2.8 5.4 2.8a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.2c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3 class="channel-title">GitHub</h3>
+            <p class="channel-detail">@ybrllk <span aria-hidden="true">↗</span></p>
+            <span class="channel-sub">Code, commits &amp; repositories</span>
+          </a>
+        </div>
+
+        <hr class="contact-divider" />
+
+        <!-- Compact Frontend-Only Message Form -->
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="form-row-2">
+            <div class="field-group">
+              <label for="sender-name">Name</label>
+              <input
+                id="sender-name"
+                name="name"
+                type="text"
+                autocomplete="name"
+                placeholder="Your name"
+                required
+              />
+              <span class="field-error" id="error-name" aria-live="polite"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="sender-email">Email</label>
+              <input
+                id="sender-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@example.com"
+                required
+              />
+              <span class="field-error" id="error-email" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="sender-message">Message</label>
+            <textarea
+              id="sender-message"
+              name="message"
+              rows="2"
+              placeholder="Tell me about the role, project, or idea..."
+              required
+            ></textarea>
+            <span class="field-error" id="error-message" aria-live="polite"></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Send message</button>
+            <p class="form-note">
+              Frontend form — validates locally and prepares an email draft.
+            </p>
+          </div>
+
+          <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6. Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h2 class="footer-col-title">Navigate</h2>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#stack">Core Stack</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-col-title">Projects</h2>
+          <ul>
+            <li>
+              <a
+                href="https://github.com/ybrllk/research-agent"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Research Agent
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/ybrllk/UECS2094---SkillExpert-Skills-Trading-Platform"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                SkillExpert
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/ybrllk/booking-api"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Booking API
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-col-title">Connect</h2>
+          <ul>
+            <li><a href="mailto:barryhuong@gmail.com">barryhuong@gmail.com</a></li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/huong-barry-18169128b/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://github.com/ybrllk"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub (@ybrllk)
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="footer-wordmark" aria-hidden="true">Barry</p>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">© 2026 Barry · Kuala Lumpur, Malaysia</p>
+        <ul class="footer-socials" aria-label="Social links">
+          <li>
+            <a href="https://github.com/ybrllk" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.linkedin.com/in/huong-barry-18169128b/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
+          </li>
+          <li><a href="mailto:barryhuong@gmail.com">Email</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Resume Overview / Download Placeholder Dialog -->
+  <div class="modal-backdrop" id="resume-modal" hidden>
+    <div
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="resume-modal-title"
+    >
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">Resume Overview</p>
+          <h2 id="resume-modal-title" class="modal-title">Barry — CV</h2>
+        </div>
+        <button
+          type="button"
+          class="modal-close"
+          data-close-resume
+          aria-label="Close resume dialog"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="body-copy">
+          Your full PDF resume can be linked directly here once added to
+          <code>assets/Barry-Resume.pdf</code>. Meanwhile, here is a quick summary:
+        </p>
+
+        <dl class="modal-facts">
+          <div>
+            <dt>Degree</dt>
+            <dd>B.Sc. Software Engineering, UTAR Sungai Long (Exp. Oct 2027)</dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd>Python, C++, Java, SQL / PostgreSQL, HTML, CSS, JavaScript, PHP, Laravel</dd>
+          </div>
+          <div>
+            <dt>AI &amp; Tools</dt>
+            <dd>LangGraph, API integration, prompt engineering, LLM tools, RESTful APIs, Git, Node.js</dd>
+          </div>
+          <div>
+            <dt>Achievements</dt>
+            <dd>Vice Chairman (2026/2027) &amp; Auditor (2024–2026), UTAR Career Development Club · Bronze Medalist, Young Innovator Challenge 2019</dd>
+          </div>
+          <div>
+            <dt>Spoken</dt>
+            <dd>Trilingual — Mandarin, English, Malay</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="modal-footer">
+        <a class="btn btn-primary" href="mailto:barryhuong@gmail.com?subject=Resume%20Request%20%E2%80%94%20Barry">
+          Request PDF via Email
+        </a>
+        <button type="button" class="btn btn-secondary" data-close-resume>
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
