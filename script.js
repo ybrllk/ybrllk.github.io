@@ -1,7 +1,250 @@
 (() => {
   "use strict";
 
-  // 1. Copy email interaction
+  // 1. Adaptive Frosted Navigation Bar (dark glass over Hero, light glass below)
+  const header = document.querySelector(".site-header");
+  const hero = document.querySelector(".hero-chapter");
+
+  function syncNavTheme() {
+    if (!header || !hero) return;
+    const rect = hero.getBoundingClientRect();
+    header.classList.toggle("is-light", rect.bottom <= 56);
+  }
+
+  // 2. Subtle Scroll Reveal (pre-triggers cleanly, respects prefers-reduced-motion)
+  const prefersReduced =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealNodes = Array.from(document.querySelectorAll("[data-reveal]"));
+
+  function revealInView() {
+    const cutoff = window.innerHeight + 100;
+    revealNodes.forEach((el) => {
+      if (!el.classList.contains("is-visible") && el.getBoundingClientRect().top <= cutoff) {
+        el.classList.add("is-visible");
+      }
+    });
+  }
+
+  if (!prefersReduced && revealNodes.length) {
+    document.documentElement.classList.add("js-ready");
+
+    if ("IntersectionObserver" in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          rootMargin: "0px 0px 100px 0px",
+          threshold: 0.01,
+        }
+      );
+
+      revealNodes.forEach((el) => revealObserver.observe(el));
+    }
+
+    revealInView();
+    window.addEventListener("hashchange", () => {
+      revealNodes.forEach((el) => el.classList.add("is-visible"));
+      syncNavTheme();
+    });
+  }
+
+  let scrollTicking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      window.requestAnimationFrame(() => {
+        syncNavTheme();
+        revealInView();
+        scrollTicking = false;
+      });
+    },
+    { passive: true }
+  );
+  window.addEventListener("resize", syncNavTheme, { passive: true });
+  syncNavTheme();
+
+  // 2b. Interactive Animated Developer Hero Stage (Cycles + Clickable Tabs)
+  const devStage = document.getElementById("hero-dev-stage");
+  const codeContainer = document.getElementById("dev-code-lines");
+  const runtimeLabel = document.getElementById("dev-runtime-label");
+  const statusLeft = document.getElementById("dev-status-left");
+  const statusRight = document.getElementById("dev-status-right");
+  const telemetryTitle = document.getElementById("telemetry-title");
+  const telemetryMetric = document.getElementById("telemetry-metric");
+  const termOutput = document.getElementById("dev-term-output");
+
+  if (devStage && codeContainer) {
+    const scenes = {
+      agent: {
+        runtime: "Python · LangGraph",
+        statusLeft: "Python 3.12 · UTF-8 · research-agent",
+        statusRight: "Ln 8, Col 42",
+        vizTitle: "StateGraph Pipeline",
+        vizMetric: "3 nodes · MemorySaver",
+        terminal: "python main.py · 3 nodes active · ready",
+        highlight: 7,
+        lines: [
+          '<span class="tok-cm"># research-agent / graph.py</span>',
+          '<span class="tok-kw">from</span> langgraph.graph <span class="tok-kw">import</span> <span class="tok-type">StateGraph</span>, END',
+          '<span class="tok-kw">from</span> langgraph.checkpoint.memory <span class="tok-kw">import</span> <span class="tok-type">MemorySaver</span>',
+          "",
+          'graph = <span class="tok-type">StateGraph</span>(<span class="tok-type">AgentState</span>)',
+          'graph.<span class="tok-fn">add_node</span>(<span class="tok-str">"planner"</span>, plan_query)',
+          'graph.<span class="tok-fn">add_node</span>(<span class="tok-str">"researcher"</span>, run_tools)',
+          'graph.<span class="tok-fn">add_conditional_edges</span>(<span class="tok-str">"planner"</span>, route_step)',
+          'app = graph.<span class="tok-fn">compile</span>(checkpointer=<span class="tok-type">MemorySaver</span>())',
+        ],
+      },
+      solver: {
+        runtime: "TypeScript · Web Worker",
+        statusLeft: "TypeScript · strict · clashfree/core",
+        statusRight: "Ln 7, Col 46",
+        vizTitle: "MRV Timetable Solver",
+        vizMetric: "0 clashes · 16-bit mask",
+        terminal: "vitest · 42 passed · 4.2ms · 0 clashes",
+        highlight: 6,
+        lines: [
+          '<span class="tok-cm">// clashfree / packages/core/solver.ts</span>',
+          '<span class="tok-kw">export function</span> <span class="tok-fn">hasClash</span>(a: <span class="tok-type">Slot</span>, b: <span class="tok-type">Slot</span>): <span class="tok-type">boolean</span> {',
+          '  <span class="tok-kw">if</span> (a.day !== b.day) <span class="tok-kw">return false</span>;',
+          '  <span class="tok-kw">const</span> weekOverlap = (a.weekMask &amp; b.weekMask) !== <span class="tok-num">0</span>;',
+          '  <span class="tok-kw">return</span> weekOverlap &amp;&amp; a.start &lt; b.end &amp;&amp; b.start &lt; a.end;',
+          "}",
+          '<span class="tok-kw">const</span> ranked = <span class="tok-fn">solveMRV</span>(courses, prefs);',
+          '<span class="tok-fn">postMessage</span>({ schedules: ranked.<span class="tok-fn">slice</span>(<span class="tok-num">0</span>, <span class="tok-num">12</span>) });',
+        ],
+      },
+      collar: {
+        runtime: "Electron · Node.js",
+        statusLeft: "JavaScript · 0 deps · desk-pet",
+        statusRight: "Ln 6, Col 38",
+        vizTitle: "Agent Webhook Bus",
+        vizMetric: "POST :47821 · 21 states",
+        terminal: "node --test · 7 suites · Collar v0.1.0",
+        highlight: 5,
+        lines: [
+          '<span class="tok-cm">// desk-pet (Collar) / src/main/server.js</span>',
+          '<span class="tok-kw">const</span> PORT = <span class="tok-num">47821</span>;',
+          'server.<span class="tok-fn">on</span>(<span class="tok-str">"request"</span>, (req, res) =&gt; {',
+          '  <span class="tok-kw">if</span> (req.url === <span class="tok-str">"/event"</span> &amp;&amp; req.method === <span class="tok-str">"POST"</span>) {',
+          '    <span class="tok-fn">parseJSON</span>(req).<span class="tok-fn">then</span>((evt) =&gt; {',
+          '      petWindow.webContents.<span class="tok-fn">send</span>(<span class="tok-str">"agent:state"</span>, evt);',
+          '      res.<span class="tok-fn">writeHead</span>(<span class="tok-num">200</span>).<span class="tok-fn">end</span>(<span class="tok-str">"ok"</span>);',
+          "    });",
+          "  }",
+          "});",
+        ],
+      },
+    };
+
+    const sceneOrder = ["agent", "solver", "collar"];
+    const tabs = Array.from(devStage.querySelectorAll(".dev-tab"));
+    const vizSvgs = Array.from(devStage.querySelectorAll(".viz-svg"));
+    let currentIdx = 0;
+    let activeLine = 0;
+    let cycleTimer = null;
+    let scanTimer = null;
+    let paused = false;
+
+    function renderScene(key) {
+      const scene = scenes[key];
+      if (!scene) return;
+      currentIdx = sceneOrder.indexOf(key);
+      activeLine = scene.highlight;
+
+      tabs.forEach((tab) => {
+        const match = tab.getAttribute("data-scene") === key;
+        tab.classList.toggle("is-active", match);
+        tab.setAttribute("aria-selected", match ? "true" : "false");
+      });
+
+      vizSvgs.forEach((svg) => {
+        svg.classList.toggle("is-active", svg.getAttribute("data-viz") === key);
+      });
+
+      if (runtimeLabel) runtimeLabel.textContent = scene.runtime;
+      if (statusLeft) statusLeft.textContent = scene.statusLeft;
+      if (statusRight) statusRight.textContent = scene.statusRight;
+      if (telemetryTitle) telemetryTitle.textContent = scene.vizTitle;
+      if (telemetryMetric) telemetryMetric.textContent = scene.vizMetric;
+      if (termOutput) termOutput.textContent = scene.terminal;
+
+      codeContainer.innerHTML = scene.lines
+        .map((html, idx) => {
+          const isHL = idx === activeLine;
+          const caret = isHL ? '<span class="code-caret" aria-hidden="true"></span>' : "";
+          return (
+            `<div class="code-line${isHL ? " is-highlight" : ""}">` +
+            `<span class="line-num">${idx + 1}</span>` +
+            `<span class="line-src">${html || " "}${caret}</span>` +
+            `</div>`
+          );
+        })
+        .join("");
+    }
+
+    function stepActiveLine() {
+      if (paused || prefersReduced) return;
+      const lineEls = codeContainer.querySelectorAll(".code-line");
+      if (!lineEls.length) return;
+      lineEls.forEach((el) => {
+        el.classList.remove("is-highlight");
+        const oldCaret = el.querySelector(".code-caret");
+        if (oldCaret) oldCaret.remove();
+      });
+      activeLine = (activeLine + 1) % lineEls.length;
+      const target = lineEls[activeLine];
+      if (target) {
+        target.classList.add("is-highlight");
+        const src = target.querySelector(".line-src");
+        if (src) {
+          const caret = document.createElement("span");
+          caret.className = "code-caret";
+          caret.setAttribute("aria-hidden", "true");
+          src.appendChild(caret);
+        }
+        if (statusRight) statusRight.textContent = `Ln ${activeLine + 1}, Col 28`;
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const key = tab.getAttribute("data-scene");
+        renderScene(key);
+        clearInterval(cycleTimer);
+        if (!prefersReduced) {
+          cycleTimer = setInterval(() => {
+            if (!paused) renderScene(sceneOrder[(currentIdx + 1) % sceneOrder.length]);
+          }, 5800);
+        }
+      });
+    });
+
+    devStage.addEventListener("mouseenter", () => { paused = true; });
+    devStage.addEventListener("mouseleave", () => { paused = false; });
+    devStage.addEventListener("focusin", () => { paused = true; });
+    devStage.addEventListener("focusout", () => { paused = false; });
+
+    renderScene("agent");
+
+    if (!prefersReduced) {
+      scanTimer = setInterval(stepActiveLine, 1650);
+      cycleTimer = setInterval(() => {
+        if (!paused) renderScene(sceneOrder[(currentIdx + 1) % sceneOrder.length]);
+      }, 5800);
+    }
+  }
+
+  // 3. Copy email interaction
   const copyBtn = document.getElementById("copy-email-btn");
   if (copyBtn) {
     let resetTimer = null;
@@ -21,7 +264,7 @@
           document.execCommand("copy");
           document.body.removeChild(temp);
         }
-        copyBtn.textContent = "Copied!";
+        copyBtn.textContent = "Copied";
         clearTimeout(resetTimer);
         resetTimer = setTimeout(() => {
           copyBtn.textContent = "Copy email";
@@ -32,7 +275,7 @@
     });
   }
 
-  // 2. Resume modal (accessible open/close + focus return)
+  // 4. Accessible Resume Overview Sheet
   const modal = document.getElementById("resume-modal");
   const openTriggers = document.querySelectorAll("[data-open-resume]");
   const closeTriggers = document.querySelectorAll("[data-close-resume]");
@@ -69,7 +312,7 @@
     if (event.key === "Escape") closeModal();
   });
 
-  // 3. Frontend-only Contact Form Validation & Mailto Handoff
+  // 5. Frontend-only Contact Form Validation & Mailto Handoff
   const form = document.getElementById("contact-form");
   const statusBox = document.getElementById("form-status");
 
