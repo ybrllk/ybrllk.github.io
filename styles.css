@@ -1332,10 +1332,35 @@ code {
   min-height: 1em;
 }
 
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.turnstile-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.turnstile-wrap[hidden] {
+  display: none;
+}
+
 .form-actions {
   display: flex;
   align-items: center;
   gap: 16px;
+}
+
+.form-actions .btn[disabled] {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 .form-status {
@@ -1346,6 +1371,14 @@ code {
   font-size: 0.9375rem;
   color: var(--ink-primary);
   line-height: 1.5;
+}
+
+.form-status.is-success {
+  border-color: rgba(29, 138, 72, 0.35);
+}
+
+.form-status.is-error {
+  border-color: rgba(215, 0, 21, 0.35);
 }
 
 .form-status a {

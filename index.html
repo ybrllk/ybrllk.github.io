@@ -733,11 +733,21 @@
           <div class="form-panel-head">
             <h3 class="form-panel-title">Send a note</h3>
             <p class="form-panel-sub">
-              Frontend form — validates locally and prepares an email draft to hello@barryhuong.com.
+              Send a message directly to hello@barryhuong.com — protected by Cloudflare Turnstile.
             </p>
           </div>
 
           <form class="contact-form" id="contact-form" novalidate>
+            <div class="hp-field" aria-hidden="true">
+              <label for="sender-website">Website</label>
+              <input
+                id="sender-website"
+                name="website"
+                type="text"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
             <div class="form-row-2">
               <div class="field-group">
                 <label for="sender-name">Name</label>
@@ -778,8 +788,13 @@
               <span class="field-error" id="error-message" aria-live="polite"></span>
             </div>
 
+            <div class="turnstile-wrap" id="contact-turnstile-wrap" hidden>
+              <div id="contact-turnstile"></div>
+              <span class="field-error" id="error-turnstile" aria-live="polite"></span>
+            </div>
+
             <div class="form-actions">
-              <button type="submit" class="btn btn-primary">Send Message</button>
+              <button type="submit" class="btn btn-primary" id="contact-submit-btn">Send Message</button>
             </div>
 
             <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
@@ -967,5 +982,10 @@
   </div>
 
   <script src="script.js"></script>
+  <script
+    src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onContactTurnstileLoad&render=explicit"
+    async
+    defer
+  ></script>
 </body>
 </html>

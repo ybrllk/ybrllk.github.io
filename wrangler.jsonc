@@ -1,0 +1,32 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "barry-portfolio",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-16",
+  "compatibility_flags": ["nodejs_compat"],
+  "build": {
+    "command": "npm run build"
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "barryhuong@gmail.com"
+    }
+  ],
+  "vars": {
+    "TURNSTILE_SITEKEY": "0x4AAAAAAGyTrzYs8evQ_iJa",
+    // Production allowed hostnames (never include localhost or 127.0.0.1 here)
+    "TURNSTILE_HOSTNAMES": "barryhuong.com,www.barryhuong.com"
+  },
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  }
+}

@@ -1,3 +1,11 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+node_modules/
+dist/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+rc903-heel-kit/

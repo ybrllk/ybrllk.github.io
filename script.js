@@ -312,11 +312,69 @@
     if (event.key === "Escape") closeModal();
   });
 
-  // 5. Frontend-only Contact Form Validation & Mailto Handoff
+  // 5. Contact Form Validation, Cloudflare Turnstile & Worker Submission (with mailto fallback)
   const form = document.getElementById("contact-form");
   const statusBox = document.getElementById("form-status");
+  const submitBtn = document.getElementById("contact-submit-btn");
+  const turnstileWrap = document.getElementById("contact-turnstile-wrap");
+  const turnstileError = document.getElementById("error-turnstile");
+
+  let workerApiEnabled = false;
+  let turnstileSitekey = "";
+  let turnstileWidgetId;
+  let turnstileScriptReady = Boolean(window.turnstile);
+
+  function tryRenderTurnstile() {
+    if (
+      !workerApiEnabled ||
+      !turnstileSitekey ||
+      !turnstileScriptReady ||
+      turnstileWidgetId !== undefined ||
+      !window.turnstile ||
+      !turnstileWrap
+    ) {
+      return;
+    }
+    turnstileWrap.hidden = false;
+    turnstileWidgetId = window.turnstile.render("#contact-turnstile", {
+      sitekey: turnstileSitekey,
+      action: "contact",
+      theme: "light",
+      callback: () => {
+        if (turnstileError) turnstileError.textContent = "";
+      },
+      "expired-callback": () => {
+        if (turnstileError) {
+          turnstileError.textContent = "Verification expired — please check the box again.";
+        }
+      },
+      "error-callback": () => {
+        if (turnstileError) {
+          turnstileError.textContent = "Verification failed to load — please refresh or email hello@barryhuong.com.";
+        }
+      },
+    });
+  }
+
+  window.onContactTurnstileLoad = () => {
+    turnstileScriptReady = true;
+    tryRenderTurnstile();
+  };
 
   if (form && statusBox) {
+    fetch("/api/config", { headers: { Accept: "application/json" } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((cfg) => {
+        if (cfg && cfg.ok && typeof cfg.turnstileSitekey === "string" && cfg.turnstileSitekey) {
+          workerApiEnabled = true;
+          turnstileSitekey = cfg.turnstileSitekey;
+          tryRenderTurnstile();
+        }
+      })
+      .catch(() => {
+        // Static-only host (e.g. GitHub Pages before DNS cutover): keep mailto fallback
+      });
+
     const fields = {
       name: {
         el: document.getElementById("sender-name"),
@@ -352,7 +410,23 @@
       });
     });
 
-    form.addEventListener("submit", (event) => {
+    function showMailtoFallback(name, email, message, prefixText) {
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
+      const mailtoHref = `mailto:hello@barryhuong.com?subject=${subject}&body=${body}`;
+
+      statusBox.classList.remove("is-success", "is-error");
+      statusBox.textContent = "";
+      const lead = document.createTextNode(prefixText);
+      const link = document.createElement("a");
+      link.href = mailtoHref;
+      link.textContent = "open it in your email app";
+      const tail = document.createTextNode(" or send directly to hello@barryhuong.com.");
+      statusBox.append(lead, link, tail);
+      statusBox.hidden = false;
+    }
+
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
       let firstInvalid = null;
 
@@ -374,22 +448,74 @@
       const email = fields.email.el.value.trim();
       const message = fields.message.el.value.trim();
 
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-      const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
-      const mailtoHref = `mailto:hello@barryhuong.com?subject=${subject}&body=${body}`;
+      if (!workerApiEnabled) {
+        showMailtoFallback(
+          name,
+          email,
+          message,
+          `Thanks, ${name}! Your note is ready — `
+        );
+        form.reset();
+        return;
+      }
 
-      statusBox.textContent = "";
-      const lead = document.createTextNode(
-        `Thanks, ${name}! Your note is ready — since this form is frontend-only, `
-      );
-      const link = document.createElement("a");
-      link.href = mailtoHref;
-      link.textContent = "open it in your email app";
-      const tail = document.createTextNode(" or send directly to hello@barryhuong.com.");
+      const formData = new FormData(form);
+      const token = String(formData.get("cf-turnstile-response") ?? "").trim();
+      if (!token) {
+        if (turnstileError) {
+          turnstileError.textContent = "Please complete the verification check first.";
+        }
+        statusBox.hidden = true;
+        return;
+      }
 
-      statusBox.append(lead, link, tail);
-      statusBox.hidden = false;
-      form.reset();
+      if (turnstileError) turnstileError.textContent = "";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+      }
+
+      try {
+        const res = await fetch("/api/contact", {
+          method: "POST",
+          body: formData,
+        });
+        const json = await res.json().catch(() => ({}));
+
+        if (!res.ok || json.ok !== true) {
+          const errMsg =
+            typeof json.error === "string" && json.error
+              ? json.error
+              : "Could not send your message right now.";
+          statusBox.classList.remove("is-success");
+          statusBox.classList.add("is-error");
+          statusBox.textContent = `${errMsg} You can also email hello@barryhuong.com directly.`;
+          statusBox.hidden = false;
+          return;
+        }
+
+        statusBox.classList.remove("is-error");
+        statusBox.classList.add("is-success");
+        statusBox.textContent = `Thanks, ${name}! Your message has been sent to hello@barryhuong.com.`;
+        statusBox.hidden = false;
+        form.reset();
+      } catch {
+        statusBox.classList.add("is-error");
+        showMailtoFallback(
+          name,
+          email,
+          message,
+          `Network error while sending — you can `
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Send Message";
+        }
+        if (turnstileWidgetId !== undefined && window.turnstile) {
+          window.turnstile.reset(turnstileWidgetId);
+        }
+      }
     });
   }
 })();
