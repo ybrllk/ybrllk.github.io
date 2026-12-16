@@ -249,7 +249,7 @@
   if (copyBtn) {
     let resetTimer = null;
     copyBtn.addEventListener("click", async () => {
-      const text = copyBtn.getAttribute("data-copy") || "barryhuong@gmail.com";
+      const text = copyBtn.getAttribute("data-copy") || "hello@barryhuong.com";
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(text);
@@ -270,7 +270,7 @@
           copyBtn.textContent = "Copy email";
         }, 2200);
       } catch {
-        copyBtn.textContent = "barryhuong@gmail.com";
+        copyBtn.textContent = "hello@barryhuong.com";
       }
     });
   }
@@ -376,7 +376,7 @@
 
       const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
       const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
-      const mailtoHref = `mailto:barryhuong@gmail.com?subject=${subject}&body=${body}`;
+      const mailtoHref = `mailto:hello@barryhuong.com?subject=${subject}&body=${body}`;
 
       statusBox.textContent = "";
       const lead = document.createTextNode(
@@ -385,7 +385,7 @@
       const link = document.createElement("a");
       link.href = mailtoHref;
       link.textContent = "open it in your email app";
-      const tail = document.createTextNode(" or send directly to barryhuong@gmail.com.");
+      const tail = document.createTextNode(" or send directly to hello@barryhuong.com.");
 
       statusBox.append(lead, link, tail);
       statusBox.hidden = false;
